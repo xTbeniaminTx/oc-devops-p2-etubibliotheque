@@ -16,3 +16,8 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 - Register : vider le formulaire et rediriger vers le login après succès.
 - Bundle initial à 628 kB pour un seuil de 500 kB : à réduire.
 - Menu de navigation entre les écrans.
+- Guard : vérifier aussi la date d'expiration du token, pas seulement sa présence.
+
+## Travail en équipe
+
+- Formateur de code commun (Prettier, `.editorconfig`) pour que les diffs ne contiennent que de vrais changements.
