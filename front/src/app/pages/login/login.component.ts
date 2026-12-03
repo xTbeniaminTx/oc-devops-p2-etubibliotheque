@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize } from 'rxjs';
 import { UserService } from '../../core/service/user.service';
 import { Login } from '../../core/models/Login';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -18,6 +19,7 @@ export class LoginComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
   private userService = inject(UserService);
+  private router = inject(Router);
   loginForm: FormGroup = new FormGroup({});
   submitted: boolean = false;
   loading: boolean = false;
@@ -53,7 +55,7 @@ export class LoginComponent implements OnInit {
       )
       .subscribe({
         next: () => {
-          // stockage du token et redirection
+          this.router.navigate(['/students']);
         },
         error: (error: HttpErrorResponse) => {
           // message neutre : on ne dit pas si c'est le login ou le mot de passe qui est faux
