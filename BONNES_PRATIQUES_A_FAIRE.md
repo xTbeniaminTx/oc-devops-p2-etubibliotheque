@@ -1,0 +1,23 @@
+# Bonnes pratiques à mettre en place
+
+Améliorations repérées, non demandées par l'énoncé, prévues pour une prochaine version.
+
+## Sécurité
+
+- Token JWT dans un cookie `HttpOnly` plutôt que dans le `sessionStorage`.
+- Mauvais identifiants : répondre 401 au lieu de 400.
+- Formulaire register : masquer le mot de passe (`type="password"`).
+- Règles de longueur et de complexité du mot de passe.
+- Port MySQL limité à la machine locale dans `compose.yaml`.
+- Mise à jour des dépendances vulnérables signalées par GitHub.
+
+## Front-end
+
+- Register : vider le formulaire et rediriger vers le login après succès.
+- Bundle initial à 628 kB pour un seuil de 500 kB : à réduire.
+- Menu de navigation entre les écrans.
+- Guard : vérifier aussi la date d'expiration du token, pas seulement sa présence.
+
+## Travail en équipe
+
+- Formateur de code commun (Prettier, `.editorconfig`) pour que les diffs ne contiennent que de vrais changements.
