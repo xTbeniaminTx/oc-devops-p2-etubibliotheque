@@ -5,6 +5,7 @@ import { AppComponent } from './app.component';
 import { StudentsComponent } from './pages/students/students.component';
 import { authGuard } from './core/guard/auth.guard';
 import { StudentFormComponent } from './pages/student-form/student-form.component';
+import { StudentDetailComponent } from './pages/student-detail/student-detail.component';
 
 export const routes: Routes = [
   {
@@ -27,6 +28,11 @@ export const routes: Routes = [
   {
     path: 'students/new',
     component: StudentFormComponent,
+    canActivate: [authGuard]
+  },
+  {
+    path: 'students/:id',
+    component: StudentDetailComponent,
     canActivate: [authGuard]
   },
   {
