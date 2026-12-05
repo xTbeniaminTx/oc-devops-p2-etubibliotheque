@@ -21,3 +21,8 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 ## Travail en équipe
 
 - Formateur de code commun (Prettier, `.editorconfig`) pour que les diffs ne contiennent que de vrais changements.
+
+## Back-end
+
+- Remplacer le code déprécié de `DaoAuthenticationProvider` dans `SpringSecurityConfig` (avertissement à la compilation et au démarrage).
+- Email d'étudiant déjà pris : répondre 409 (conflit) au lieu de 400.
