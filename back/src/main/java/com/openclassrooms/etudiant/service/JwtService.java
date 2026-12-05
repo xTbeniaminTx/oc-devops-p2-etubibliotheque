@@ -18,7 +18,7 @@ public class JwtService {
 
     // clé et durée lues dans application.yml, le secret vient du .env
     public JwtService(@Value("${jwt.secret}") String secret,
-                      @Value("${jwt.expiration}") long expiration) {
+            @Value("${jwt.expiration}") long expiration) {
         this.signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
         this.expiration = expiration;
     }
@@ -34,4 +34,15 @@ public class JwtService {
                 .compact();
     }
 
+    // login de l'agent contenu dans le token (champ sub)
+    // parseSignedClaims vérifie la signature et l'expiration : token faux, modifié
+    // ou expiré = JwtException
+    public String extractUsername(String token) {
+        return Jwts.parser()
+                .verifyWith(signingKey)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
 }
