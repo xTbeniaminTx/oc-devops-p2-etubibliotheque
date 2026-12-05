@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+import jakarta.persistence.EntityNotFoundException;
+
 import java.nio.file.AccessDeniedException;
 import java.time.LocalDateTime;
 
@@ -17,35 +19,43 @@ import java.time.LocalDateTime;
 public class RestExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(value = {IllegalArgumentException.class, IllegalStateException.class})
+    @ExceptionHandler(value = { IllegalArgumentException.class, IllegalStateException.class })
     protected ResponseEntity<Object> handleConflict(RuntimeException runtimeException, WebRequest request) {
         logError(runtimeException);
         return handleExceptionInternal(runtimeException, getErrorDetails(runtimeException, request), new HttpHeaders(),
                 HttpStatus.BAD_REQUEST, request);
     }
 
-
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    @ExceptionHandler(value = {BadCredentialsException.class})
+    @ExceptionHandler(value = { BadCredentialsException.class })
     protected ResponseEntity<Object> handleBadCredentialsException(BadCredentialsException badCredentialsException,
-                                                                   WebRequest request) {
+            WebRequest request) {
         logError(badCredentialsException);
         return handleExceptionInternal(badCredentialsException, getErrorDetails(badCredentialsException, request),
                 new HttpHeaders(), HttpStatus.UNAUTHORIZED, request);
     }
 
+    // ressource demandée introuvable (ex. étudiant supprimé ou id inexistant) : 404
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(value = { EntityNotFoundException.class })
+    protected ResponseEntity<Object> handleNotFoundException(EntityNotFoundException notFoundException,
+            WebRequest request) {
+        logError(notFoundException);
+        return handleExceptionInternal(notFoundException, getErrorDetails(notFoundException, request),
+                new HttpHeaders(), HttpStatus.NOT_FOUND, request);
+    }
+
     @ResponseStatus(HttpStatus.FORBIDDEN)
-    @ExceptionHandler(value = {AccessDeniedException.class})
+    @ExceptionHandler(value = { AccessDeniedException.class })
     protected ResponseEntity<Object> handleForbiddenException(AccessDeniedException accessDeniedException,
-                                                              WebRequest request) {
+            WebRequest request) {
         logError(accessDeniedException);
         return handleExceptionInternal(accessDeniedException, getErrorDetails(accessDeniedException, request),
                 new HttpHeaders(), HttpStatus.FORBIDDEN, request);
     }
 
-
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    @ExceptionHandler(value = {Exception.class})
+    @ExceptionHandler(value = { Exception.class })
     protected ResponseEntity<Object> handleException(RuntimeException runtimeException, WebRequest request) {
         logError(runtimeException);
         return handleExceptionInternal(runtimeException, "Internal Server error", new HttpHeaders(),
