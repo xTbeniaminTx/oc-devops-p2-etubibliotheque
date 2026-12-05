@@ -17,6 +17,8 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 - Bundle initial à 628 kB pour un seuil de 500 kB : à réduire.
 - Menu de navigation entre les écrans.
 - Guard : vérifier aussi la date d'expiration du token, pas seulement sa présence.
+- Bouton de déconnexion qui efface le token et renvoie au login.
+- Token expiré : sur une réponse 401, effacer le token et renvoyer au login.
 
 ## Travail en équipe
 

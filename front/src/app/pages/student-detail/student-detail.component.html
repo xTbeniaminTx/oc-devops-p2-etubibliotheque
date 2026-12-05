@@ -1,0 +1,19 @@
+<div class="card m-3">
+    <h5 class="card-header">Détail de l'étudiant</h5>
+    <div class="card-body">
+        @if (errorMessage) {
+        <div class="alert alert-danger">{{ errorMessage }}</div>
+        }
+        @if (student) {
+        <p><strong>Prénom :</strong> {{ student.firstName }}</p>
+        <p><strong>Nom :</strong> {{ student.lastName }}</p>
+        <p><strong>Email :</strong> {{ student.email }}</p>
+        }
+        <div class="text-center">
+            <a class="btn btn-secondary mr-2" routerLink="/students">Retour</a>
+            @if (student) {
+            <a class="btn btn-primary" [routerLink]="['/students', student.id, 'edit']">Modifier</a>
+            }
+        </div>
+    </div>
+</div>
