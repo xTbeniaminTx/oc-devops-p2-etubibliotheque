@@ -10,7 +10,7 @@
     "test:watch": "jest --watch",
     "e2e": "cypress run --browser chrome",
     "start:e2e": "ng run etudiant-frontend:serve-e2e",
-    "e2e:coverage": "cypress run --browser chrome --config baseUrl=http://localhost:4201 --env coverage=true && nyc report --reporter=text && nyc check-coverage"
+    "e2e:coverage": "cypress run --browser chrome --config baseUrl=http://localhost:4201 --env coverage=true && nyc report --reporter=html --reporter=text && nyc check-coverage"
   },
   "private": true,
   "dependencies": {
