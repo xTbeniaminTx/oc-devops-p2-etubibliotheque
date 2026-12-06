@@ -28,3 +28,10 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 
 - Remplacer le code déprécié de `DaoAuthenticationProvider` dans `SpringSecurityConfig` (avertissement à la compilation et au démarrage).
 - Email d'étudiant déjà pris : répondre 409 (conflit) au lieu de 400.
+- Pas de code mort : un gestionnaire d'erreur que l'application ne déclenche jamais est relié au code ou retiré.
+
+## Tests
+
+- Lancer les tests et le contrôle de couverture à chaque push dans une CI, pas seulement sur le poste du développeur.
+- Tests unitaires sans démarrer Spring (`MockitoExtension` plutôt que `SpringExtension`) : plus rapides et mieux isolés.
+- Seuil de couverture aussi sur les branches, pas seulement sur les lignes : chaque chemin d'un `if` doit être testé.
