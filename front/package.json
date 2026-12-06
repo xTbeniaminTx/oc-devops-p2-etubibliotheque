@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "jest",
     "test:watch": "jest --watch",
-    "e2e": "cypress run"
+    "e2e": "cypress run --browser chrome"
   },
   "private": true,
   "dependencies": {
