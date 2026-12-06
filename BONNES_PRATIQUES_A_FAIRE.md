@@ -27,6 +27,7 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 - Plan de mise à jour des technologies : versions suivies, dates de fin de support surveillées, montées de version planifiées avant la fin du support.
 - Mises à jour des dépendances proposées automatiquement (Dependabot ou Renovate), validées par la CI.
 - README : décrire la cible de production (hébergement, conteneurs, base, configuration) à côté de la stack de développement.
+- Supervision en production : métriques exposées par l'application (Actuator et Micrometer côté Spring Boot), collectées par Prometheus, tableaux de bord Grafana et alertes sur les erreurs, les temps de réponse et la disponibilité.
 
 ## Travail en équipe
 
