@@ -19,6 +19,14 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 - Guard : vérifier aussi la date d'expiration du token, pas seulement sa présence.
 - Bouton de déconnexion qui efface le token et renvoie au login.
 - Token expiré : sur une réponse 401, effacer le token et renvoyer au login.
+- Icône et titre de l'onglet propres à l'application, à la place de ceux générés par défaut par le framework.
+
+## Livraison et maintenance
+
+- Chaîne CI/CD (GitHub Actions ou GitLab CI) : build, tests et contrôle de couverture à chaque modification, puis déploiement automatique une fois la branche principale au vert.
+- Plan de mise à jour des technologies : versions suivies, dates de fin de support surveillées, montées de version planifiées avant la fin du support.
+- Mises à jour des dépendances proposées automatiquement (Dependabot ou Renovate), validées par la CI.
+- README : décrire la cible de production (hébergement, conteneurs, base, configuration) à côté de la stack de développement.
 
 ## Travail en équipe
 
