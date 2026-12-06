@@ -179,4 +179,15 @@ public class StudentControllerTest {
                 .andExpect(MockMvcResultMatchers.status().isNoContent());
         assertThat(studentRepository.existsById(student.getId())).isFalse();
     }
+
+    // BI7 : un étudiant inexistant renvoie 404
+    @Test
+    public void findUnknownStudentReturnsNotFound() throws Exception {
+        // WHEN
+        mockMvc.perform(MockMvcRequestBuilders.get(URL + "/999")
+                .header(HttpHeaders.AUTHORIZATION, bearer))
+                .andDo(print())
+                // THEN
+                .andExpect(MockMvcResultMatchers.status().isNotFound());
+    }
 }
