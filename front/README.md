@@ -32,6 +32,24 @@ Les tests utilisent Jest :
 npm test
 ```
 
+Le rapport de couverture est généré dans `coverage/index.html`.
+
+## Tests E2E
+
+Les tests utilisent Cypress, dans Chrome. Le front-end doit tourner dans un autre terminal (`npm run start`) :
+
+```
+npm run e2e
+```
+
+Pour mesurer la couverture, lancer le front-end instrumenté sur le port 4201 (`npm run start:e2e`), puis :
+
+```
+npm run e2e:coverage
+```
+
+Le rapport est généré dans `coverage-e2e/index.html`.
+
 ## Build
 
 ```
