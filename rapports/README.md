@@ -26,11 +26,19 @@ Le seuil de 80 % est contrôlé à chaque lancement : la commande échoue si la 
 
 ## Résultats des tests
 
-Captures du terminal à la fin de chaque lancement :
+Captures du terminal à la fin de chaque lancement.
 
-- back-end : [`captures/back-tests.png`](captures/back-tests.png)
-- front-end : [`captures/front-tests.png`](captures/front-tests.png)
-- E2E : [`captures/e2e-tests.png`](captures/e2e-tests.png)
+### Back-end
+
+![Résultat des tests du back-end](captures/back-tests.png)
+
+### Front-end
+
+![Résultat des tests du front-end](captures/front-tests.png)
+
+### E2E
+
+![Résultat des tests E2E](captures/e2e-tests.png)
 
 Les commandes pour relancer les tests et régénérer les rapports sont dans le [README du dépôt](../README.md#lancer-les-tests).
 Le détail des cas testés est dans [`PLAN_DE_TESTS.md`](../PLAN_DE_TESTS.md).
