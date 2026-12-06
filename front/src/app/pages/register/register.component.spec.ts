@@ -14,7 +14,8 @@ describe('RegisterComponent', () => {
       imports: [RegisterComponent],
       providers: [
         provideHttpClient(),
-        { provide: UserService, useValue: UserMockService },
+        // useClass : Angular crée une instance de la doublure
+        { provide: UserService, useClass: UserMockService },
       ]
     })
     .compileComponents();
@@ -26,5 +27,20 @@ describe('RegisterComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  // FU12 : formulaire rempli, l'inscription part avec les 4 champs
+  it('should register the agent with the form values', () => {
+    // GIVEN
+    const userService = TestBed.inject(UserService);
+    const registerSpy = jest.spyOn(userService, 'register');
+    const agent = { firstName: 'Jean', lastName: 'Dupont', login: 'jdupont', password: 'secret' };
+    component.registerForm.setValue(agent);
+
+    // WHEN
+    component.onSubmit();
+
+    // THEN
+    expect(registerSpy).toHaveBeenCalledWith(agent);
   });
 });
