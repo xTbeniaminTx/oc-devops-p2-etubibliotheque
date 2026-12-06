@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Cypress
+/cypress/screenshots
+/cypress/videos
+/coverage-e2e
+/.nyc_output

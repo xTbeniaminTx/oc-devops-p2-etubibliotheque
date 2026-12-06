@@ -108,11 +108,12 @@ Mesurée avant l'écriture des nouveaux tests :
 
 ## Couverture obtenue
 
-Ligne Total du rapport, après `./mvnw clean test` pour le back et `npm test` pour le front :
+Ligne Total du rapport, après `./mvnw clean test` pour le back, `npm test` pour le front et `npm run e2e:coverage` pour les tests E2E :
 
 | Partie | Tests | Couverture (Total du rapport) |
 |---|---|---|
 | Back-end | 24 | 88 % |
 | Front-end | 28 | 93 % |
+| E2E | 8 | 91 % |
 
 BU10, BU11 et BI7 ont été ajoutés après les cas nominaux, pour couvrir des méthodes que ces derniers ne déclenchaient pas. De même pour FU18 côté front.

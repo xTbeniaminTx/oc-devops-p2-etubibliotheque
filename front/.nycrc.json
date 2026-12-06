@@ -1,0 +1,9 @@
+{
+  "report-dir": "coverage-e2e",
+  "reporter": ["lcovonly"],
+  "include": ["src/app/**/*.ts"],
+  "exclude": ["src/app/**/*.spec.ts", "src/app/core/models/**", "src/app/core/service/user-mock.service.ts"],
+  "all": true,
+  "statements": 80,
+  "lines": 80
+}

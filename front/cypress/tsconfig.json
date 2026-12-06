@@ -1,0 +1,8 @@
+{
+  // types de Cypress séparés de ceux de Jest, utilisés dans src/
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["cypress"]
+  },
+  "include": ["**/*.ts"]
+}
