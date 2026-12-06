@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JwtAuthenticationFilter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">etudiant-backend</a> &gt; <a href="index.source.html" class="el_package">com.openclassrooms.etudiant.configuration.security</a> &gt; <span class="el_source">JwtAuthenticationFilter.java</span></div><h1>JwtAuthenticationFilter.java</h1><pre class="source lang-java linenums">package com.openclassrooms.etudiant.configuration.security;
+
+import com.openclassrooms.etudiant.service.JwtService;
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+
+// passe sur chaque requête avant le controller : si le token est valide, l'agent est reconnu comme connecté
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final String BEARER_PREFIX = &quot;Bearer &quot;;
+
+    private final JwtService jwtService;
+    private final CustomUserDetailService customUserDetailService;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+            throws ServletException, IOException {
+<span class="fc" id="L32">        String header = request.getHeader(&quot;Authorization&quot;);</span>
+
+        // pas de token : on laisse passer sans authentifier, Spring Security répondra
+        // 401 si la route est protégée
+<span class="pc bpc" id="L36" title="1 of 4 branches missed.">        if (header == null || !header.startsWith(BEARER_PREFIX)) {</span>
+<span class="fc" id="L37">            filterChain.doFilter(request, response);</span>
+<span class="fc" id="L38">            return;</span>
+        }
+
+        try {
+<span class="fc" id="L42">            String login = jwtService.extractUsername(header.substring(BEARER_PREFIX.length()));</span>
+            // on relit l'agent en base : un compte supprimé ne passe plus, même avec un
+            // token encore valide
+<span class="fc" id="L45">            UserDetails userDetails = customUserDetailService.loadUserByUsername(login);</span>
+<span class="fc" id="L46">            UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails,</span>
+<span class="fc" id="L47">                    null, userDetails.getAuthorities());</span>
+<span class="fc" id="L48">            SecurityContextHolder.getContext().setAuthentication(authentication);</span>
+<span class="nc" id="L49">        } catch (JwtException | UsernameNotFoundException e) {</span>
+            // token faux, modifié, expiré, ou agent inconnu : personne n'est authentifié,
+            // donc 401
+<span class="nc" id="L52">            SecurityContextHolder.clearContext();</span>
+<span class="fc" id="L53">        }</span>
+
+<span class="fc" id="L55">        filterChain.doFilter(request, response);</span>
+<span class="fc" id="L56">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.16.202610240946</span></div></body></html>
