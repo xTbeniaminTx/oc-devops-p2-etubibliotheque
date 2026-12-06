@@ -41,7 +41,7 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 
 - Chaîne CI/CD (GitHub Actions ou GitLab CI) : build, tests et contrôle de couverture à chaque modification, puis déploiement automatique une fois la branche principale au vert.
 - Plan de mise à jour des technologies : versions suivies, dates de fin de support surveillées, montées de version planifiées avant la fin du support. Aujourd'hui, Angular 19 et Spring Boot 3.5 ne reçoivent plus de correctifs depuis mi-2026.
-- Mises à jour des dépendances proposées automatiquement (Dependabot ou Renovate), validées par la CI.
+- Mises à jour des dépendances proposées automatiquement (Dependabot ou Renovate), validées par la CI. Aujourd'hui, GitHub signale 183 vulnérabilités connues dans les dépendances, dont 9 critiques.
 - README : décrire la cible de production (hébergement, conteneurs, base, configuration) à côté de la stack de développement, déjà décrite.
 - Supervision en production : métriques exposées par l'application (Actuator et Micrometer côté Spring Boot), collectées par Prometheus, tableaux de bord Grafana et alertes sur les erreurs, les temps de réponse et la disponibilité. Actuator est déjà présent dans le back.
 
