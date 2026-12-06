@@ -79,6 +79,7 @@ Les appels HTTP sont simulés avec `HttpTestingController` : aucun appel réseau
 | FU15 | `StudentFormComponent` | ajouter | `/students/new`, formulaire rempli | `create()` appelé, redirection vers `/students` |
 | FU16 | `StudentFormComponent` | modifier | `/students/1/edit` | formulaire pré-rempli, `update()` appelé, redirection |
 | FU17 | `StudentDetailComponent` | afficher le détail | `/students/1` | prénom, nom et email affichés |
+| FU18 | `RegisterComponent` | réinitialiser | formulaire rempli | champs vidés |
 
 ## E2E (Cypress)
 
@@ -107,10 +108,11 @@ Mesurée avant l'écriture des nouveaux tests :
 
 ## Couverture obtenue
 
-Ligne Total du rapport, après `./mvnw clean test` pour le back :
+Ligne Total du rapport, après `./mvnw clean test` pour le back et `npm test` pour le front :
 
 | Partie | Tests | Couverture (Total du rapport) |
 |---|---|---|
 | Back-end | 24 | 88 % |
+| Front-end | 28 | 93 % |
 
-BU10, BU11 et BI7 ont été ajoutés après les cas nominaux, pour couvrir des méthodes que ces derniers ne déclenchaient pas.
+BU10, BU11 et BI7 ont été ajoutés après les cas nominaux, pour couvrir des méthodes que ces derniers ne déclenchaient pas. De même pour FU18 côté front.
