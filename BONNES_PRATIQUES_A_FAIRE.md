@@ -35,3 +35,5 @@ Améliorations repérées, non demandées par l'énoncé, prévues pour une proc
 - Lancer les tests et le contrôle de couverture à chaque push dans une CI, pas seulement sur le poste du développeur.
 - Tests unitaires sans démarrer Spring (`MockitoExtension` plutôt que `SpringExtension`) : plus rapides et mieux isolés.
 - Seuil de couverture aussi sur les branches, pas seulement sur les lignes : chaque chemin d'un `if` doit être testé.
+- Mesurer la couverture de tous les fichiers du code, pas seulement ceux chargés par un test (`collectCoverageFrom` avec Jest).
+- Vérifier qu'une doublure de test est bien appelée : une doublure mal déclarée laisse passer le test sans rien tester.
