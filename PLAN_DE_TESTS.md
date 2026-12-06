@@ -35,6 +35,8 @@ Les dépendances (repository, encodeur, service JWT) sont remplacées par des do
 | BU7 | `StudentService` | modifier | id 1, nouveau nom | l'étudiant 1 avec le nouveau nom |
 | BU8 | `StudentService` | supprimer | id 1 existant | suppression demandée au repository |
 | BU9 | `UserService` | se connecter | login et mot de passe corrects | un token |
+| BU10 | `User` | compte d'un agent | un agent neuf | compte actif, aucun rôle |
+| BU11 | `StudentService` | ajouter, email déjà pris | email existant | `IllegalArgumentException` |
 
 Fournis et conservés (`UserServiceTest`) : inscription réussie, inscription d'un utilisateur `null`, inscription d'un login déjà pris.
 
@@ -50,6 +52,7 @@ Modèle : `UserControllerTest`. Application démarrée en entier, vraie base MyS
 | BI4 | `GET /api/students/{id}` | consulter | token valide, id existant | 200 et l'étudiant |
 | BI5 | `PUT /api/students/{id}` | modifier | token valide, id existant, nouveau nom | 200 et l'étudiant modifié |
 | BI6 | `DELETE /api/students/{id}` | supprimer | token valide, id existant | 204, l'étudiant n'est plus en base |
+| BI7 | `GET /api/students/{id}` | consulter un id inexistant | token valide, id 999 | 404 |
 
 Fournis et conservés (`UserControllerTest`) : inscription réussie (201), inscription sans données (400), inscription d'un login déjà pris (400).
 
@@ -96,8 +99,18 @@ Les appels au back-end sont simulés avec `cy.intercept` : les tests ne dépende
 
 Mesurée avant l'écriture des nouveaux tests :
 
-| Partie | Tests | Lignes couvertes |
+| Partie | Tests | Couverture (Total du rapport) |
 |---|---|---|
-| Back-end | 6 | 41 % (38 % des instructions) |
-| Front-end | 10 | 70,7 % |
+| Back-end | 6 | 39 % |
+| Front-end | 10 | 73 % |
 | E2E | 0 | 0 % |
+
+## Couverture obtenue
+
+Ligne Total du rapport, après `./mvnw clean test` pour le back :
+
+| Partie | Tests | Couverture (Total du rapport) |
+|---|---|---|
+| Back-end | 24 | 88 % |
+
+BU10, BU11 et BI7 ont été ajoutés après les cas nominaux, pour couvrir des méthodes que ces derniers ne déclenchaient pas.
