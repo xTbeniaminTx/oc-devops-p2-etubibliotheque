@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -139,5 +140,15 @@ public class StudentServiceTest {
 
         // THEN
         verify(studentRepository).delete(student);
+    }
+
+    // BU11 : un email déjà pris est refusé
+    @Test
+    public void test_create_with_existing_email_throws_IllegalArgumentException() {
+        // GIVEN
+        when(studentRepository.existsByEmail(EMAIL)).thenReturn(true);
+
+        // THEN
+        assertThrows(IllegalArgumentException.class, () -> studentService.create(request));
     }
 }
