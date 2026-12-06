@@ -43,4 +43,18 @@ describe('RegisterComponent', () => {
     // THEN
     expect(registerSpy).toHaveBeenCalledWith(agent);
   });
+
+  // FU18 : le bouton de réinitialisation vide le formulaire
+  it('should clear the form on reset', () => {
+    // GIVEN
+    component.registerForm.setValue({ firstName: 'Jean', lastName: 'Dupont', login: 'jdupont', password: 'secret' });
+    component.submitted = true;
+
+    // WHEN
+    component.onReset();
+
+    // THEN
+    expect(component.submitted).toBe(false);
+    expect(component.registerForm.value).toEqual({ firstName: null, lastName: null, login: null, password: null });
+  });
 });
